@@ -1,0 +1,34 @@
+{
+  "note": "自测运行记录（合成样例，不是固定案例 P01/C01-C03 的运行记录）。固定案例 docx 只在评测运行时提供；公开包中只有 input.json 与共用说明。",
+  "inputs": [
+    {"name": "sample_zh.docx (synthetic)", "sha256": "042e90b6e039c5f166cd8dbf92e694163de322748c25a6dd0c03d5259931913d", "paragraphs": 19, "tables": 1, "targets": ["E01", "E02", "E03", "E04", "E05"], "has_comments": true, "has_yellow_highlight": true},
+    {"name": "sample_en.docx (synthetic)", "sha256": "16e9cb2c1b103897c0db0ea4f8b455eb6398f407825576827dd8dcc3900f63dc", "paragraphs": 19, "tables": 1, "targets": ["E01", "E02", "E03", "E04", "E05"], "has_comments": true}
+  ],
+  "tools": ["python3", "scripts/extract_docx.py", "scripts/diagnose_targets.py", "scripts/verify_fidelity.py", "scripts/assemble_result.py"],
+  "commands": [
+    "python3 scripts/extract_docx.py work/sample2/in_zh/sample_zh.docx --out-dir work/sample2/out_zh",
+    "python3 scripts/diagnose_targets.py --extracted work/sample2/out_zh/extracted.json --locks work/sample2/locks_zh.txt --out-dir work/sample2/out_zh",
+    "python3 scripts/verify_fidelity.py --extracted work/sample2/out_zh/extracted.json --revised work/sample2/out_zh/revisions.json --locks work/sample2/locks_zh.txt --out work/sample2/out_zh/verification.json",
+    "python3 scripts/assemble_result.py --extracted work/sample2/out_zh/extracted.json --revisions work/sample2/out_zh/revisions.json --checklist work/sample2/out_zh/checklist.json --verification work/sample2/out_zh/verification.json --meta work/sample2/out_zh/meta.json --case-id SAMPLE-ZH --out-dir work/sample2/output_zh",
+    "python3 scripts/extract_docx.py work/sample2/in_en/sample_en.docx --out-dir work/sample2/out_en",
+    "python3 scripts/diagnose_targets.py --extracted work/sample2/out_en/extracted.json --locks work/sample2/locks_en.txt --out-dir work/sample2/out_en",
+    "python3 scripts/verify_fidelity.py --extracted work/sample2/out_en/extracted.json --revised work/sample2/out_en/revisions.json --locks work/sample2/locks_en.txt --out work/sample2/out_en/verification.json",
+    "python3 scripts/assemble_result.py --extracted work/sample2/out_en/extracted.json --revisions work/sample2/out_en/revisions.json --checklist work/sample2/out_en/checklist.json --verification work/sample2/out_en/verification.json --meta work/sample2/out_en/meta.json --case-id SAMPLE-EN --out-dir work/sample2/output_en"
+  ],
+  "model": "本 Skill 作者自测（编写/调试阶段在云主机执行脚本；未在 DeepSeek Harness 固定案例上运行）",
+  "started_at": "2026-12-18T22:55:00Z",
+  "finished_at": "2026-12-18T23:02:00Z",
+  "iterations": [
+    {"round": 1, "note": "首次抽取发现范围说明段（含 E01–E05 字样）被误并入 E01/E05 的目标文本；修正 build_targets：排除非高亮的 directive 段后复测，E01–E05 均只映射到各自段落。"},
+    {"round": 2, "zh good revision": {"verification_summary": "targets=5 pass=4 review=1 errors=0 warns=1", "warning": "E03 hedges_reduced:4->3（已在 checklist 标 pass_with_note）", "assemble_issues": 0, "status": "success"}},
+    {"round": 3, "en good revision": {"verification_summary": "targets=5 pass=4 review=1 errors=0 warns=1", "warning": "E03 hedges_reduced:1->0（已在 checklist 标 pass_with_note）", "assemble_issues": 0, "status": "success"}},
+    {"round": 4, "zh bad revision (negative test)": {"verification_summary": "targets=5 pass=0 review=5 errors_in=5 warns_in=3", "caught": ["E01 numbers_missing/citation_added/locked_text_changed", "E02 causal_upgrade/absolutes_added", "E03 numbers_missing/causal_upgrade/hedges_reduced/negation_markers_gone/heavy_compression", "E04 status_plan_markers_missing", "E05 action_keep_but_text_changed"], "assemble": "issues=4, status fallback to partial"}},
+    {"round": 5, "edge cases": {"no_id_highlight_docx": "fallback targets H01,H02", "non_docx_input": "exit code 2 with explicit error"}}
+  ],
+  "manual_changes": "无人工改写案例正文；仅修正脚本的目标映射逻辑（排除范围说明段）与词表（status_plan 移除过宽的 'future'）。",
+  "limits": [
+    "未运行固定案例 C01–C03 或公开开发案例 P01：其原始 docx 不在公开包中，只在评测运行时提供。",
+    "未做 A/B 对照与任何分数宣称；样例输出仅为合成样例示意。",
+    "语义层的 AI 味判断与引文支持细微含义仍依赖模型/人工复核。"
+  ]
+}

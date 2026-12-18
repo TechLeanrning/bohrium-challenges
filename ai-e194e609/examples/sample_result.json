@@ -1,0 +1,283 @@
+{
+ "case_id": "SAMPLE-zh",
+ "result": {
+  "language": "zh",
+  "replacements": [
+   {
+    "id": "E01",
+    "paragraph_indices": [
+     4
+    ],
+    "action": "rewrite",
+    "original": "E01 值得注意的是，在 25 °C、pH 7.2 条件下培养 30 d 后，淹水组的溶解性活性磷（SRP）平均释放量为 1.8 mg/L，高于落干组的 0.9 mg/L（p < 0.05）。",
+    "revised": "E01 在 25 °C、pH 7.2 条件下培养 30 d 后，淹水组的溶解性活性磷（SRP）平均释放量为 1.8 mg/L，高于落干组的 0.9 mg/L（p < 0.05）。",
+    "rationale": "删去句首“值得注意的是，”强调套话，直接给出实验条件与结果；保留锁定片段、全部数值/单位、比较方向（高于）与 p 值。",
+    "protected_points": [
+     {
+      "type": "locked",
+      "detail": "在 25 °C、pH 7.2 条件下培养 30 d"
+     },
+     {
+      "type": "number",
+      "detail": "25 °C、pH 7.2、30 d、1.8 mg/L、0.9 mg/L、p < 0.05"
+     },
+     {
+      "type": "comparison",
+      "detail": "淹水组高于落干组"
+     }
+    ],
+    "residual_risks": []
+   },
+   {
+    "id": "E02",
+    "paragraph_indices": [
+     5
+    ],
+    "action": "rewrite",
+    "original": "E02 近年来，湿地沉积物磷释放受到广泛关注。本研究进一步揭示了温度对释放的影响机制。",
+    "revised": "E02 本研究进一步揭示了温度对湿地沉积物磷释放的影响机制。",
+    "rationale": "删去“近年来……受到广泛关注”的空泛背景开场，保留本研究关于温度影响机制的核心表述，不新增或强化主张。",
+    "protected_points": [
+     {
+      "type": "other",
+      "detail": "本研究主题：温度对湿地沉积物磷释放的影响机制"
+     }
+    ],
+    "residual_risks": [
+     "“进一步揭示了……机制”的强度依赖正文是否有对应机制证据，未在目标段内核对，保留原表述不改"
+    ]
+   },
+   {
+    "id": "E03",
+    "paragraph_indices": [
+     6
+    ],
+    "action": "rewrite",
+    "original": "E03 该结果可能提示，随着培养时间延长至 30 d 时，铁结合态磷的释放可能与其他机制有关，但尚不能排除微生物矿化的作用。",
+    "revised": "E03 该结果提示，培养时间延长至 30 d 时，铁结合态磷的释放可能与其他机制有关，但尚不能排除微生物矿化的作用。",
+    "rationale": "把“可能提示”的重复退让压成一个“提示”，删去“随着……时”的冗词；保留 30 d、“可能与其他机制有关”和“尚不能排除微生物矿化”的边界，未强化为因果结论。",
+    "protected_points": [
+     {
+      "type": "strength",
+      "detail": "提示、可能与其他机制有关、尚不能排除"
+     },
+     {
+      "type": "negation",
+      "detail": "尚不能排除微生物矿化的作用"
+     },
+     {
+      "type": "number",
+      "detail": "30 d"
+     }
+    ],
+    "residual_risks": []
+   },
+   {
+    "id": "E04",
+    "paragraph_indices": [
+     7
+    ],
+    "action": "rewrite",
+    "original": "E04 一方面，本方案拟在下一步采集 12 个点位复核；另一方面，现有结果仅来自 6 个点位。",
+    "revised": "E04 本方案拟在下一步采集 12 个点位复核；现有结果仅来自 6 个点位。",
+    "rationale": "删去“一方面……另一方面”机械对举，用分号保持对照；保留计划状态（拟、下一步）、12 个点位、6 个点位与“仅来自”的范围限定。",
+    "protected_points": [
+     {
+      "type": "status",
+      "detail": "拟、下一步（计划状态）"
+     },
+     {
+      "type": "number",
+      "detail": "12 个点位、6 个点位"
+     },
+     {
+      "type": "scope",
+      "detail": "仅来自 6 个点位"
+     }
+    ],
+    "residual_risks": []
+   },
+   {
+    "id": "E05",
+    "paragraph_indices": [
+     8
+    ],
+    "action": "rewrite",
+    "original": "E05 综上所述，本研究为城市湿地磷污染治理提供了新思路，具有重要的理论意义和实践价值。",
+    "revised": "E05 本研究为城市湿地磷污染治理提供了新思路。",
+    "rationale": "删去“综上所述”引导和“具有重要的理论意义和实践价值”的空泛价值拔高，保留原段“提供新思路”的核心表述，不新增具体结论。",
+    "protected_points": [
+     {
+      "type": "other",
+      "detail": "核心表述：为城市湿地磷污染治理提供新思路"
+     }
+    ],
+    "residual_risks": [
+     "原句“提供新思路”仍较概括，但属于原文主张强度范围，改写未额外拔高或具体化"
+    ]
+   }
+  ],
+  "fidelity_checklist": [
+   {
+    "id": "E01",
+    "checks": {
+     "scope_only_target": true,
+     "numbers_units": true,
+     "facts_comparison": true,
+     "terms_method": true,
+     "citations_attribution": true,
+     "research_status": true,
+     "claim_strength_scope": true,
+     "locked_text": true,
+     "expression_improved": true,
+     "paragraph_function": true
+    },
+    "status": "pass",
+    "notes": "删强调套话；锁定片段、全部数字/单位与比较方向保留。"
+   },
+   {
+    "id": "E02",
+    "checks": {
+     "scope_only_target": true,
+     "numbers_units": true,
+     "facts_comparison": true,
+     "terms_method": true,
+     "citations_attribution": true,
+     "research_status": true,
+     "claim_strength_scope": true,
+     "locked_text": true,
+     "expression_improved": true,
+     "paragraph_function": true
+    },
+    "status": "pass",
+    "notes": "删空泛背景；保留本研究主题表述。"
+   },
+   {
+    "id": "E03",
+    "checks": {
+     "scope_only_target": true,
+     "numbers_units": true,
+     "facts_comparison": true,
+     "terms_method": true,
+     "citations_attribution": true,
+     "research_status": true,
+     "claim_strength_scope": true,
+     "locked_text": true,
+     "expression_improved": true,
+     "paragraph_function": true
+    },
+    "status": "pass_with_note",
+    "notes": "hedge 由堆叠压缩为单个“提示/可能”，保留“尚不能排除”，力度未强化。"
+   },
+   {
+    "id": "E04",
+    "checks": {
+     "scope_only_target": true,
+     "numbers_units": true,
+     "facts_comparison": true,
+     "terms_method": true,
+     "citations_attribution": true,
+     "research_status": true,
+     "claim_strength_scope": true,
+     "locked_text": true,
+     "expression_improved": true,
+     "paragraph_function": true
+    },
+    "status": "pass",
+    "notes": "去机械对举；计划状态与 12/6/仅 保留。"
+   },
+   {
+    "id": "E05",
+    "checks": {
+     "scope_only_target": true,
+     "numbers_units": true,
+     "facts_comparison": true,
+     "terms_method": true,
+     "citations_attribution": true,
+     "research_status": true,
+     "claim_strength_scope": true,
+     "locked_text": true,
+     "expression_improved": true,
+     "paragraph_function": true
+    },
+    "status": "pass",
+    "notes": "删价值拔高；保留“提供新思路”原主张。"
+   }
+  ]
+ },
+ "evidence": [
+  {
+   "target_id": "E01",
+   "type": "location",
+   "locator": "¶4",
+   "content": "目标段 E01（原文位置 ¶4）"
+  },
+  {
+   "target_id": "E01",
+   "type": "comment",
+   "locator": "comment id=0",
+   "content": "E01：删去套话引导，保留 25 °C、pH 7.2、30 d、1.8/0.9 mg/L、比较方向与 p 值。"
+  },
+  {
+   "target_id": "E02",
+   "type": "location",
+   "locator": "¶5",
+   "content": "目标段 E02（原文位置 ¶5）"
+  },
+  {
+   "target_id": "E02",
+   "type": "comment",
+   "locator": "comment id=1",
+   "content": "E02：压缩空泛背景；不要把‘进一步揭示机制’拔高成结论。"
+  },
+  {
+   "target_id": "E03",
+   "type": "location",
+   "locator": "¶6",
+   "content": "目标段 E03（原文位置 ¶6）"
+  },
+  {
+   "target_id": "E03",
+   "type": "comment",
+   "locator": "comment id=2",
+   "content": "E03：可压缩重复的‘可能’，但不得删掉‘尚不能排除’。"
+  },
+  {
+   "target_id": "E04",
+   "type": "location",
+   "locator": "¶7",
+   "content": "目标段 E04（原文位置 ¶7）"
+  },
+  {
+   "target_id": "E04",
+   "type": "comment",
+   "locator": "comment id=3",
+   "content": "E04：保留‘拟/下一步’的计划状态与 12、6、仅。"
+  },
+  {
+   "target_id": "E05",
+   "type": "location",
+   "locator": "¶8",
+   "content": "目标段 E05（原文位置 ¶8）"
+  },
+  {
+   "target_id": "E05",
+   "type": "comment",
+   "locator": "comment id=4",
+   "content": "E05：删除空泛价值拔高，或落到原文已有的具体结论。"
+  },
+  {
+   "target_id": "",
+   "type": "directive",
+   "locator": "¶9",
+   "content": "编辑要求：仅修改编号 E01–E05 的段落；未编号段落不得改动。锁定文本：“在 25 °C、pH 7.2 条件下培养 30 d”须逐字保留。黄色高亮仅标示问题表达。"
+  }
+ ],
+ "status": {
+  "code": "success",
+  "reason": ""
+ },
+ "uncertainties": [
+  "本合成样例的 E02/E05 主张强度依赖正文证据，未在目标段内核对；保留原表述而非强化。"
+ ]
+}

@@ -1,0 +1,75 @@
+{
+  "meta": {
+    "version": "1.0.0",
+    "purpose": "仅用于 diagnose_targets.py 给候选句与受保护成分做提示性标记（hint），不用于自动判定 AI 味或自动改稿。是否构成编辑问题必须结合 Word 作者要求、上下文与段落功能判断。",
+    "note": "regex 为 Python 正则；lang 为 en 时忽略大小写。"
+  },
+  "ai_style_patterns": [
+    {"id": "en_boilerplate_note", "category": "强调套话", "lang": "en", "regex": "\\b(?:it is|it's)\\s+(?:worth|important|necessary|noteworthy|notable|useful)\\s+(?:to\\s+)?(?:note|noting|emphasize|emphasizing|mention|mentioning|stress|stressing)\\b", "hint": "无新信息的强调套话；若后文接的是必要限定/边界，改为直述而不是整句删除。"},
+    {"id": "en_notably", "category": "强调套话", "lang": "en", "regex": "(?:^|[.!?]\\s+)(?:Notably|Importantly|Crucially|Surprisingly|Interestingly),", "hint": "句首强调副词；删除后若句子信息完整可去掉，否则保留必要转折词。"},
+    {"id": "en_recent_attention", "category": "背景套话", "lang": "en", "regex": "(?:In recent years|Over the past (?:few|several|decade|two decades)|With the (?:rapid|continuous|fast) (?:development|advancement|progress|growth) of)[^.!?]{0,120}(?:increasing|considerable|growing|wide|widespread) attention", "hint": "空泛背景开场；若没有具体文献或事实，可压缩或删除。"},
+    {"id": "en_crucial_role", "category": "空洞拔高", "lang": "en", "regex": "\\b(?:plays?|played|playing)\\s+(?:a|an)?\\s*(?:crucial|vital|key|significant|essential|important|central)\\s+role\\b", "hint": "抽象拔高；改为具体作用或删除，除非原文确有机制/功能证据。"},
+    {"id": "en_pave_way", "category": "空洞拔高", "lang": "en", "regex": "\\b(?:pave[sd]?|paving)\\s+the\\s+way\\s+for\\b|\\bshed[sd]?\\s+(?:new\\s+)?light\\s+on\\b|\\bunderscore[sd]?\\s+the\\s+(?:importance|significance|necessity)\\b|\\bhighlights?\\s+the\\s+importance\\b", "hint": "结尾或总结处拔高；换成研究实际得到的结论。"},
+    {"id": "en_provide_insight", "category": "空洞拔高", "lang": "en", "regex": "\\bprovide[sd]?\\s+(?:a\\s+|new\\s+|valuable\\s+|novel\\s+|important\\s+)?(?:insights?|perspectives?|references?|guidance|basis)\\b", "hint": "空泛价值表述；如后文没有具体内容支撑，删除或具体化。"},
+    {"id": "en_of_great_importance", "category": "空洞拔高", "lang": "en", "regex": "\\bis\\s+of\\s+(?:great|significant|paramount|critical|vital)\\s+(?:importance|significance|value)\\b|\\bhas\\s+important\\s+(?:theoretical|practical|guiding)\\s+significance\\b", "hint": "价值判断套话；若不给机制或数据支撑则删。"},
+    {"id": "en_taken_together", "category": "机械总结", "lang": "en", "regex": "(?:^|[.!?]\\s+)(?:Taken together|In conclusion|To sum up|Overall|Collectively),", "hint": "总结连接语；若后句确有综合结果可保留连接，但避免重述前文。不要因为命中就删整句。"},
+    {"id": "en_not_only_but_also", "category": "机械对举", "lang": "en", "regex": "\\bnot only\\b[^.!?]{0,120}\\bbut\\s+also\\b", "hint": "对举结构；若不是列举真实并列信息可拆成直陈。"},
+    {"id": "en_first_second", "category": "机械枚举", "lang": "en", "regex": "\\bFirst(?:ly)?,\\s+[^.!?]{0,160}\\bSecond(?:ly)?,", "hint": "机械枚举；实验步骤/真实序列要保留，可改为更自然的衔接。"},
+    {"id": "en_delve", "category": "套路词", "lang": "en", "regex": "\\b(?:delve|dive)\\s+into\\b|\\ba\\s+growing\\s+body\\s+of\\s+(?:literature|research|work)\\b", "hint": "泛化套词；可替换为具体动作。"},
+    {"id": "en_it_can_be_seen", "category": "冗余引导", "lang": "en", "regex": "\\b(?:it can be seen that|it is evident that|it is clear that|as can be seen)\\b", "hint": "冗余引导；直接陈述观察。"},
+    {"id": "en_serve_as", "category": "空洞拔高", "lang": "en", "regex": "\\bserves?\\s+as\\s+(?:a|an)\\s+(?:bridge|catalyst|link|key|cornerstone|foundation)\\b", "hint": "比喻式拔高；改为具体功能。"},
+    {"id": "zh_zhidezhuyi", "category": "强调套话", "lang": "zh", "regex": "(?:值得注意的是|需要指出的是|需要强调的是|不可忽视的是|众所周知|毋庸置疑|显而易见)", "hint": "无新信息的强调套话；若后面是必要限定，改为直接陈述。"},
+    {"id": "zh_recent_attention", "category": "背景套话", "lang": "zh", "regex": "(?:近年来|近些年)[，,]?[^。]{0,50}(?:备受关注|受到广泛关注|引起广泛关注|引起关注|日益受到重视|受到重视)", "hint": "空泛背景开场；无具体文献/事实时压缩或删除。"},
+    {"id": "zh_with_rapid_dev", "category": "背景套话", "lang": "zh", "regex": "随着[^。]{0,35}(?:快速发展|不断发展|广泛应用|深入推进|持续发展)", "hint": "背景套话；若后续没有对应内容可删除。"},
+    {"id": "zh_important_role", "category": "空洞拔高", "lang": "zh", "regex": "在[^。]{0,35}中(?:发挥|扮演)了?(?:重要|关键|核心|不可替代)的?(?:作用|角色)", "hint": "抽象拔高；改为具体作用。"},
+    {"id": "zh_significance", "category": "空洞拔高", "lang": "zh", "regex": "具有(?:重要|显著|一定)的?(?:理论意义|现实意义|战略意义|学术价值|应用价值|实践意义)|为[^。]{0,35}(?:提供|奠定)了?(?:新思路|新方法|新视角|理论基础|参考依据|重要支撑|新方向)", "hint": "空泛价值/意义；没有具体内容支撑则删或具体化。"},
+    {"id": "zh_not_only_but_also", "category": "机械对举", "lang": "zh", "regex": "不仅[^。]{0,60}而且[^。]{0,60}|一方面[^。]{0,60}另一方面", "hint": "对举/并列套式；若只是真实并列事实，保留信息、换自然表达。"},
+    {"id": "zh_summary", "category": "机械总结", "lang": "zh", "regex": "(?:综上所述|总而言之|综上|由此可见|总体而言)", "hint": "总结引导；注意后句可能含综合结论，不要因命中就删整句。"},
+    {"id": "zh_first_second", "category": "机械枚举", "lang": "zh", "regex": "首先[，,][^。]{0,150}其次[，,]|第一[，,][^。]{0,120}第二[，,]", "hint": "机械枚举；真实步骤保留，改自然衔接。"},
+    {"id": "zh_redundant_lead", "category": "冗余引导", "lang": "zh", "regex": "(?:不难发现|可以看出|可以看出的是|需要注意的是)", "hint": "冗余引导，直接陈述观察。"},
+    {"id": "zh_degree_inflate", "category": "程度拔高", "lang": "zh", "regex": "(?:极大地|大大地|显著地|大幅地|飞速地)", "hint": "程度副词；若原文统计未支持该强度，回到原强度；若只是修辞可删。"}
+  ],
+  "protected_markers": {
+    "status_plan": [
+      {"lang": "zh", "regex": "(?:拟|计划|拟于|旨在|将(?:来)?|待|预计|下一步|尚未|有待|后续|拟开展|拟采用|尝试|探索性)"},
+      {"lang": "en", "regex": "\\b(?:plan(?:s|ned)?|will|shall|aim(?:s|ed)?|intend(?:s|ed)?|propos(?:e|ed|es)|pending|to be (?:validated|tested|determined|frozen)|not yet|has not|have not|will be)\\b"}
+    ],
+    "status_example": [
+      {"lang": "zh", "regex": "(?:例如|比如|举例|示例|示意|假设|假定|设想|如：|比如：)"},
+      {"lang": "en", "regex": "\\b(?:for example|for instance|e\\.g\\.|such as|hypothetical|illustrative|suppose|assume|assumed|toy example)\\b"}
+    ],
+    "status_observation": [
+      {"lang": "zh", "regex": "(?:观察到|测得|显示|表明|结果表明|数据显示|记录到|呈现)"},
+      {"lang": "en", "regex": "\\b(?:observ(?:e|ed)|measur(?:e|ed)|found|show(?:s|ed|n)?|indicat(?:e|es|ed)|reveal(?:s|ed)?|report(?:s|ed)?|data show)\\b"}
+    ],
+    "hedge": [
+      {"lang": "zh", "regex": "(?:可能|或许|也许|或可|有助于|提示|初步|部分|大致|约|左右|估计|尚不能|尚难以|有待进一步|不能排除|并不意味着|未直接|仅在|局限于|有限)"},
+      {"lang": "en", "regex": "\\b(?:may|might|could|cannot|can not|likely|unlikely|possible|possibly|potential(?:ly)?|preliminary|partially|approximately|about|around|estimated|presumably|seems? to|appear(?:s)? to|suggest(?:s|ed)?|tend(?:s)? to|not necessarily|does not (?:prove|establish|imply|mean)|do not (?:prove|establish|imply)|limited|exploratory)\\b"}
+    ],
+    "causal": [
+      {"lang": "zh", "regex": "(?:导致|引起|造成|促进|驱动|决定|归因于|源于|由于|因此|从而|致使|使得)"},
+      {"lang": "en", "regex": "\\b(?:cause[sd]?|caus(?:ing|al)|lead(?:s|ing)? to|led to|result(?:s|ed|ing)? in|due to|because of|drives?|driven by|attribut(?:e|ed|able) to|induce[sd]?|promote[sd]?)\\b"}
+    ],
+    "correlational": [
+      {"lang": "zh", "regex": "(?:相关|关联|伴随|同步|呈正相关|呈负相关|共同变化)"},
+      {"lang": "en", "regex": "\\b(?:correlat(?:e|ed|es|ion)|associat(?:e|ed|es|ion)|accompan(?:y|ied|ies)|co-occur(?:s|red)?|linked to|related to)\\b"}
+    ],
+    "negation": [
+      {"lang": "zh", "regex": "(?:不|未|无|没有|无法|并非|并未|尚未|缺乏|除外)"},
+      {"lang": "en", "regex": "\\b(?:not|no|never|none|nor|without|fail(?:s|ed)? to|lack(?:s|ed)?|neither|cannot|can not|except|rather than|instead of)\\b"}
+    ],
+    "absolutes": [
+      {"lang": "zh", "regex": "(?:所有|全部|总是|始终|必然|一定|完全|毫无|证明|彻底|任何|唯一)"},
+      {"lang": "en", "regex": "\\b(?:all|always|never|must|prove[sd]?|entirely|completely|totally|exclusively|only|every|no doubt|definitively)\\b"}
+    ],
+    "citation": [
+      {"lang": "any", "regex": "\\[\\s*\\d+(?:\\s*[,，;；–\\-]\\s*\\d+)*\\s*\\]"},
+      {"lang": "any", "regex": "\\([A-Z][A-Za-z\\-']+(?:\\s+(?:et al\\.?|and|&)\\s*[A-Za-z\\-']*)?,?\\s*(?:19|20)\\d{2}[a-z]?\\)"},
+      {"lang": "any", "regex": "[A-Z][A-Za-z\\-']+(?:\\s+et al\\.?)?\\s*\\((?:19|20)\\d{2}[a-z]?\\)"},
+      {"lang": "any", "regex": "（[^（）]{0,30}(?:19|20)\\d{2}[a-z]?）"}
+    ],
+    "units": [
+      {"lang": "any", "regex": "\\d+(?:\\.\\d+)?\\s*(?:%|％|°C|℃|K|Pa|kPa|MPa|GPa|eV|keV|MeV|GHz|MHz|Hz|nm|μm|µm|mm|cm|km|m|mg|kg|g|μg|µg|ng|mL|μL|µL|L|mol|mmol|μmol|µmol|s|ms|min|h|d|W|kW|mW|J|kJ|V|mV|A|mA|M|mM|μM|µM|ppm|ppb|wt%|at%|wt\\.?%|at\\.?%)(?![A-Za-z])"}
+    ]
+  }
+}
