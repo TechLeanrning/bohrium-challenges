@@ -1,0 +1,72 @@
+{
+  "skill": "cross-paper-comparison",
+  "version": "1.0",
+  "groups": {
+    "object": ["material", "pollutant", "target_system"],
+    "data": ["study_type", "data_source", "dataset", "sample_size", "replicates"],
+    "method": ["method", "control_or_baseline", "characterization", "analysis_method"],
+    "condition": ["dose", "initial_concentration", "pH", "temperature", "light_or_energy_input", "contact_time", "matrix"],
+    "metric": ["removal_efficiency", "rate_constant_k", "adsorption_capacity_qe", "mineralization", "stability_cycles", "cost", "other_metric"],
+    "conclusion": ["main_finding", "direction", "strength"],
+    "limitation": ["limitations", "unreported_conditions"]
+  },
+  "required_comparability_dimensions": ["task", "metric", "units", "material", "pollutant", "budget"],
+  "field_definition_required_fields": ["definition", "unit_rule", "time_or_condition_scope", "extraction_rule"],
+  "allowed_values": {
+    "reported": [true, false],
+    "decision": ["comparable", "partially_comparable", "not_comparable", "not_reported", "not_applicable"],
+    "attribution": ["sample", "method", "condition", "metric", "reporting", "unresolved"],
+    "conflict_status": ["explained", "unresolved"],
+    "direction": ["higher", "lower", "positive", "negative", "no_difference", "mixed", "unclear"],
+    "strength": ["significant", "descriptive", "claim_only", "unclear"],
+    "cell_status": ["reported", "not_reported", "unclear"]
+  },
+  "unit_conversions": [
+    {"from": "g/L", "to": "mg/L", "factor": 1000, "note": "solute mass per solution volume"},
+    {"from": "mg/L", "to": "ug/mL", "factor": 1, "note": "dilute aqueous solution"},
+    {"from": "h", "to": "min", "factor": 60, "note": "time; rate constants must be recomputed accordingly"},
+    {"from": "min", "to": "s", "factor": 60, "note": "time"},
+    {"from": "%", "to": "fraction", "factor": 0.01, "note": "store original percent as well"},
+    {"from": "g/L catalyst", "to": "mg/mL catalyst", "factor": 1, "note": "catalyst mass per liquid volume"},
+    {"from": "currency", "to": "currency", "factor": null, "note": "do not convert currencies/years unless workorder provides a factor; keep original currency/year/scope"}
+  ],
+  "comparability_checklist": {
+    "task": ["same reaction/task (degradation vs adsorption vs detection)", "same target output (removal vs mineralization vs rate)", "same scale (lab vs pilot vs real wastewater)"],
+    "metric": ["same formula", "same time point", "dark adsorption correction stated?", "same normalization basis", "error type & n"],
+    "units": ["convertible with explicit factor recorded?", "rate constant unit/model consistent?", "per L vs per g vs per mol"],
+    "material": ["same chemical composition/phase/dopant/loading?", "same dosage?", "same source/batch?", "same support/immobilization?"],
+    "pollutant": ["same pollutant/dye/substrate?", "same initial concentration?", "same matrix (pure water vs wastewater)?", "single vs mixture measured separately?"],
+    "budget": ["CAPEX vs OPEX", "currency & year", "per L / per mol / per g / per cycle", "lab vs pilot scale", "energy price assumption"]
+  },
+  "do_not_pool_rules": [
+    "different pollutants or dyes",
+    "different datasets or study populations",
+    "different materials with same generic label but different composition/phase",
+    "different metric definitions or time points without documented alignment",
+    "different units without explicit documented conversion",
+    "different budget scope/currency/year without documented conversion",
+    "unreported conditions treated as if equal to reported ones"
+  ],
+  "attribution_decision_order": [
+    "metric: definition/formula/time point differs -> explain by metric, not true conflict",
+    "condition: dose/pH/light/concentration/matrix/time differs -> explain by condition / noncomparable",
+    "material or pollutant differs -> noncomparable, not a conflict on same proposition",
+    "method: synthesis/characterization/control/statistics differs",
+    "sample: dataset/site/batch/population differs",
+    "reporting: reporting inconsistency or possible error -> needs recheck",
+    "unresolved: insufficient information -> mark unresolved and add to uncertainties"
+  ],
+  "false_positive_guards": [
+    "缺少成本/某条件不等于低/高，只写 not_reported",
+    "未报告不等于 0",
+    "不可比不等于结论冲突",
+    "不同染料/污染物/材料各自结果不可合并排名",
+    "摘要最大值不能代表全文所有条件",
+    "仅图无数值时标 unclear，不目测编数",
+    "同一论文多版本不重复计独立证据"
+  ],
+  "required_output_fields": {
+    "outer": ["case_id", "result", "evidence", "status", "uncertainties"],
+    "result": ["workorder_summary", "documents", "comparison_matrix", "comparability_assessment", "synthesis"]
+  }
+}

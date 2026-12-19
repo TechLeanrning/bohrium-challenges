@@ -1,0 +1,52 @@
+{
+  "skill": "argument-logic-audit",
+  "directions": {
+    "claim_extraction": "抽取主张并区分 author_claim / cited_view / hypothesis / recommendation；标注强度与位置",
+    "evidence_support": "结论强度是否被数据/引文支撑；样本/失访/选择性报告/引文是否支持",
+    "reasoning_chain": "前提→隐含假设→结论；跳跃、替代解释、相关因果混用、过度概括、循环论证",
+    "cross_section_consistency": "摘要-正文-图表-讨论-结论的数字、方向、限定、定义一致；假设与检验对应",
+    "severity_suggestion": "严重度按是否影响主结论/可修正性/可复现性；建议具体到句并可验证"
+  },
+  "facets": ["factual_verification", "citation_support", "method_design", "statistics_reporting", "argument_chain", "academic_norm", "cross_section_consistency"],
+  "claim_types": ["author_claim", "cited_view", "hypothesis", "recommendation"],
+  "claim_strengths": ["observed", "suggestive", "causal", "clinical", "policy"],
+  "types": {
+    "factual_error": "事实/数值/引文与原文或数据直接矛盾",
+    "insufficient_evidence": "现有证据撑不起该强度的结论，但未被直接反证",
+    "norm_violation": "报告/规范缺陷影响透明度或可核验性",
+    "suggestion": "非错误，可增强论证透明度或清晰度"
+  },
+  "severities": {
+    "critical": "主结论失效或需重做核心分析",
+    "major": "主要结论强度/解释被显著削弱或可复现性受损，可通过降级/补分析修复",
+    "moderate": "局部论证跳跃/章节或图表不一致/次要主张过度推断",
+    "minor": "不影响结论的术语、标注、格式问题",
+    "suggestion": "增强透明度的可选改进"
+  },
+  "overclaim_terms": ["demonstrate", "prove", "effective treatment", "cure", "causal", "caused", "scalable", "证明", "导致", "有效治疗", "彻底", "决定了", "完全"],
+  "hedge_terms": ["may", "might", "suggest", "associated with", "consistent with", "pilot", "exploratory", "提示", "可能", "相关", "初步"],
+  "logic_fallacies": {
+    "correlation_causation": "相关/横断面/观察性结果写成因果",
+    "missing_warrant": "前提与结论之间缺桥接假设",
+    "alternative_explanation": "未排除回归均值/安慰剂/霍桑/选择/混杂/反向因果",
+    "overgeneralization": "动物/单中心/单一亚组→普适或临床推荐",
+    "circular_reasoning": "用结论证明前提或同义反复",
+    "selective_reporting": "只报显著结果/事后亚组/有利时间点",
+    "post_hoc_as_confirmatory": "探索性/事后分析写成确证结论",
+    "scope_drift": "摘要/结论强度高于结果或引言假设",
+    "definition_shift": "同一术语在章节间定义/阈值改变",
+    "false_dilemma_or_strawman": "仅在原文明确出现时报告，不硬套"
+  },
+  "suggestion_actions": ["replace_sentence", "add_evidence", "soften_claim", "fix_citation", "add_limit", "correct_number", "add_definition", "delete_sentence", "restructure", "other"],
+  "vague_phrases_to_avoid": ["加强论证", "补充论证", "进一步完善", "进一步研究", "加强逻辑", "提升严谨性", "建议进一步", "有待深入", "需要更多研究", "strengthen the argument", "more evidence is needed"],
+  "false_positive_guards": [
+    "有意对照/阴性对照/基线不是缺陷",
+    "明确标注的假设/示例/模型设定/未来计划不是事实断言",
+    "转述他人观点/引文立场不是作者主张",
+    "作者已承认的局限性不重复计为新发现；只在结论句仍过度时报结论措辞",
+    "探索性分析被明确标为探索性时不要求确证",
+    "数字四舍五入/单位换算/SD vs SEM 先对齐",
+    "引文全文不在材料内不判不支持，标cannot_determine/needs_review",
+    "措辞风格偏好归suggestion不归逻辑错误"
+  ]
+}

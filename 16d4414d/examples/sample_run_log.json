@@ -1,0 +1,19 @@
+{
+  "case_id": "sample-16d4414d",
+  "note": "synthetic self-test, not a fixed evaluation case",
+  "inputs": [{"path": "input/paper.md", "format": "md", "paragraphs": 30, "chars": 5480}],
+  "commands": [
+    "python3 scripts/index_sources.py input --out-dir index",
+    "python3 scripts/check_quotes.py --index index/index.json --result output/result.json --out index/quote-check.json",
+    "python3 scripts/validate_result.py --result output/result.json --index index/index.json --quote-check index/quote-check.json --mode audit_logic --out index/validation-report.json",
+    "python3 scripts/render_report.py --result output/result.json --mode audit_logic --out output/report.md"
+  ],
+  "checks": {
+    "quote_check": {"total": 24, "verified": 24, "missing": 0, "too_short": 0, "locator_mismatch": 0},
+    "validation": {"issues": 0, "warnings": 0},
+    "report_chars": 16979,
+    "findings": 12,
+    "severity_distribution": {"critical": 1, "major": 3, "moderate": 5, "minor": 2, "suggestion": 1},
+    "bad_sample": {"quote_missing": 2, "validation_issues": 4, "caught": ["fabricated quote", "vague suggestion", "missing facet cross_section_consistency"]}
+  }
+}

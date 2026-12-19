@@ -1,0 +1,27 @@
+{
+  "workorder_id": "sample-95061011",
+  "title": "Visible-light photocatalytic dye degradation: cross-paper comparison",
+  "question": "Compare visible-light photocatalytic dye degradation efficiency, material identity, conditions and cost across the supplied corpus, and state which papers are quantitatively comparable.",
+  "comparison_goal": [
+    "Build a common-field comparison matrix with exact source_document_id and paragraph_id.",
+    "Test comparability of task, metric, units, material, pollutant and budget before any quantitative synthesis.",
+    "Retain noncomparable and unreported conditions; do not pool unlike datasets or dyes."
+  ],
+  "corpus": [
+    {"source_document_id": "DOC_A", "file": "docA_TiO2_MB.md", "title": "Visible-light photocatalytic degradation of methylene blue over nitrogen-doped TiO2"},
+    {"source_document_id": "DOC_B", "file": "docB_gcn_MB.md", "title": "Visible-light photocatalytic degradation of methylene blue by exfoliated graphitic carbon nitride"},
+    {"source_document_id": "DOC_C", "file": "docC_compilation_RhB.md", "title": "Visible-light degradation of rhodamine B by nitrogen-doped TiO2: a secondary compilation dataset"}
+  ],
+  "required_fields": [
+    "task", "material", "pollutant", "dataset", "metric", "units",
+    "removal_efficiency", "rate_constant_k", "dose", "initial_concentration",
+    "contact_time", "control_or_baseline", "stability_cycles", "budget",
+    "main_finding", "limitations"
+  ],
+  "constraints": [
+    "Every reported cell must include source_document_id, paragraph_id, unit and comparison condition.",
+    "Do not pool different dyes or different datasets; mark them noncomparable.",
+    "Do not convert currencies or budget scopes without an explicit factor from this workorder.",
+    "Retain all unreported conditions with a note; do not leave empty cells or write zero."
+  ]
+}

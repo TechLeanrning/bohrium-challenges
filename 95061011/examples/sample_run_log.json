@@ -1,0 +1,26 @@
+{
+  "case_id": "sample-95061011",
+  "note": "synthetic self-test, not a fixed evaluation case",
+  "inputs": [
+    {"path": "input/comparison-workorder.json", "format": "json"},
+    {"path": "input/docA_TiO2_MB.md", "format": "md", "paragraphs": 18},
+    {"path": "input/docB_gcn_MB.md", "format": "md", "paragraphs": 16},
+    {"path": "input/docC_compilation_RhB.md", "format": "md", "paragraphs": 17}
+  ],
+  "commands": [
+    "python3 scripts/index_sources.py input --out-dir index",
+    "python3 scripts/check_quotes.py --index index/index.json --result output/result.json --out index/quote-check.json",
+    "python3 scripts/validate_result.py --result output/result.json --index index/index.json --quote-check index/quote-check.json --mode multidoc --out index/validation-report.json",
+    "python3 scripts/render_report.py --result output/result.json --mode multidoc --out output/report.md"
+  ],
+  "checks": {
+    "quote_check": {"total": 47, "verified": 47, "missing": 0, "too_short": 0, "locator_mismatch": 0},
+    "validation": {"issues": 0, "warnings": 0},
+    "report_chars": 17327,
+    "matrix_rows": 15,
+    "matrix_cells": 45,
+    "unreported_cells": 6,
+    "documents_covered": 3,
+    "bad_sample": {"validation_issues": 21, "caught": ["unknown source_document_id DOC_Z", "missing comparability dimension budget", "reported value missing paragraph_id", "corpus document DOC_B missing from documents"]}
+  }
+}

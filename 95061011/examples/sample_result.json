@@ -1,0 +1,336 @@
+{
+  "case_id": "sample-95061011",
+  "result": {
+    "workorder_summary": {
+      "question": "Compare visible-light photocatalytic dye degradation efficiency, material identity, conditions and cost across the supplied corpus, and state which papers are quantitatively comparable.",
+      "comparison_goal": [
+        "Build a common-field comparison matrix with exact source_document_id and paragraph_id.",
+        "Test comparability of task, metric, units, material, pollutant and budget before any quantitative synthesis.",
+        "Retain noncomparable and unreported conditions; do not pool unlike datasets or dyes."
+      ],
+      "required_documents": ["DOC_A", "DOC_B", "DOC_C"],
+      "required_fields": ["task", "material", "pollutant", "dataset", "metric", "units", "removal_efficiency", "rate_constant_k", "dose", "initial_concentration", "contact_time", "control_or_baseline", "stability_cycles", "budget", "main_finding", "limitations"],
+      "constraints": [
+        "Every reported cell must include source_document_id, paragraph_id, unit and comparison condition.",
+        "Do not pool different dyes or different datasets; mark them noncomparable.",
+        "Do not convert currencies or budget scopes without an explicit factor from this workorder.",
+        "Retain all unreported conditions with a note; do not leave empty cells or write zero."
+      ],
+      "raw_excerpt": "workorder_id=sample-95061011; question=Compare visible-light photocatalytic dye degradation efficiency, material identity, conditions and cost across the supplied corpus, and state which papers are quantitatively comparable."
+    },
+    "documents": [
+      {
+        "source_document_id": "DOC_A",
+        "workorder_document_id": "DOC_A",
+        "file_name": "docA_TiO2_MB.md",
+        "index_document_id": "docA_TiO2_MB",
+        "aliases": ["docA_TiO2_MB"],
+        "title": "Visible-light photocatalytic degradation of methylene blue over nitrogen-doped TiO2",
+        "study_type": "primary laboratory batch photocatalysis",
+        "material": "N-doped TiO2 (3 wt% N, anatase)",
+        "pollutant": "methylene blue (MB, cationic dye), 10 mg/L in ultrapure water",
+        "dataset": "primary laboratory experiment",
+        "notes": "canonical; no duplicate version"
+      },
+      {
+        "source_document_id": "DOC_B",
+        "workorder_document_id": "DOC_B",
+        "file_name": "docB_gcn_MB.md",
+        "index_document_id": "docB_gcn_MB",
+        "aliases": ["docB_gcn_MB"],
+        "title": "Visible-light photocatalytic degradation of methylene blue by exfoliated graphitic carbon nitride",
+        "study_type": "primary laboratory batch photocatalysis",
+        "material": "exfoliated graphitic carbon nitride (g-C3N4 nanosheets)",
+        "pollutant": "methylene blue (MB), 10 mg/L in ultrapure water",
+        "dataset": "primary laboratory experiment",
+        "notes": "canonical; no duplicate version"
+      },
+      {
+        "source_document_id": "DOC_C",
+        "workorder_document_id": "DOC_C",
+        "file_name": "docC_compilation_RhB.md",
+        "index_document_id": "docC_compilation_RhB",
+        "aliases": ["docC_compilation_RhB"],
+        "title": "Visible-light degradation of rhodamine B by nitrogen-doped TiO2: a secondary compilation dataset",
+        "study_type": "secondary compilation of 12 published studies (Dataset D2)",
+        "material": "N-doped TiO2 (3 wt% N)",
+        "pollutant": "rhodamine B (RhB), 50 mg/L in ultrapure water",
+        "dataset": "secondary compilation dataset D2 (12 published studies)",
+        "notes": "canonical; secondary compilation, not a new experiment; sources not attached for verification"
+      }
+    ],
+    "comparison_matrix": [
+      {
+        "field": "task",
+        "group": "comparability",
+        "definition": "研究任务类型与比较目标：是否为同一可见光催化降解染料任务（非吸附/检测），实验型还是汇编型；按原文定义抽取",
+        "values": [
+          {"source_document_id": "DOC_A", "value": "visible-light photocatalytic degradation of a model dye (primary batch experiment, lab scale)", "unit": "category", "comparison_condition": "laboratory batch; visible light", "reported": true, "paragraph_id": "P002", "quote": "Nitrogen-doped TiO2 (N-TiO2, 3 wt% N) was tested for visible-light photocatalytic degradation of methylene blue.", "note": ""},
+          {"source_document_id": "DOC_B", "value": "visible-light photocatalytic degradation of a model dye (primary batch experiment, lab scale)", "unit": "category", "comparison_condition": "laboratory batch; visible light", "reported": true, "paragraph_id": "P003", "quote": "Graphitic carbon nitride is a metal-free visible-light photocatalyst with a suitable band gap for dye degradation.", "note": ""},
+          {"source_document_id": "DOC_C", "value": "visible-light photocatalytic degradation of a model dye (secondary compilation of 12 published studies)", "unit": "category", "comparison_condition": "secondary compilation dataset; visible light; 120 min", "reported": true, "paragraph_id": "P004", "quote": "Data for this analysis were extracted from a secondary compilation dataset of 12 published studies (Dataset D2), rather than newly collected experiments.", "note": "汇编型证据，与 A/B 新测实验不同数据类型"}
+        ]
+      },
+      {
+        "field": "material",
+        "group": "object",
+        "definition": "光催化材料化学组成、晶型、掺杂比例、剂型；同名不同组成/晶型不视为同一材料；逐文按原文记录",
+        "values": [
+          {"source_document_id": "DOC_A", "value": "N-doped TiO2 (3 wt% N, anatase phase)", "unit": "material name", "comparison_condition": "as-prepared photocatalyst", "reported": true, "paragraph_id": "P004", "quote": "The catalyst was nitrogen-doped titanium dioxide (N-TiO2, 3 wt% N, anatase phase).", "note": ""},
+          {"source_document_id": "DOC_B", "value": "exfoliated graphitic carbon nitride (g-C3N4 nanosheets)", "unit": "material name", "comparison_condition": "as-prepared photocatalyst", "reported": true, "paragraph_id": "P004", "quote": "The photocatalyst was exfoliated graphitic carbon nitride (g-C3N4 nanosheets).", "note": "不同材料（非 TiO2），不与 TiO2 合并池化"},
+          {"source_document_id": "DOC_C", "value": "N-doped TiO2 (3 wt% N)", "unit": "material name", "comparison_condition": "compiled source studies; crystal phase not reported in compilation", "reported": true, "paragraph_id": "P006", "quote": "N-doped TiO2 (3 wt% N) was dosed at 1.0 g/L at pH 7 under visible-light irradiation for 120 min.", "note": "名义组成与 DOC_A 相同但晶型/合成来源未报告，仅可注明来源差异"}
+        ]
+      },
+      {
+        "field": "pollutant",
+        "group": "object",
+        "definition": "目标污染物/染料名称与类型、初始浓度、基质；不同染料或不同基质不得合并池化；按原文逐项记录",
+        "values": [
+          {"source_document_id": "DOC_A", "value": "methylene blue (MB, cationic dye); 10 mg/L", "unit": "mg/L", "comparison_condition": "initial concentration; ultrapure water", "reported": true, "paragraph_id": "P005", "quote": "Methylene blue (MB, cationic dye) was used as the model pollutant at an initial concentration of 10 mg/L in ultrapure water.", "note": ""},
+          {"source_document_id": "DOC_B", "value": "methylene blue (MB); 10 mg/L", "unit": "mg/L", "comparison_condition": "initial concentration; ultrapure water", "reported": true, "paragraph_id": "P005", "quote": "Methylene blue (MB) was used as the model pollutant at 10 mg/L in ultrapure water.", "note": "与 DOC_A 同一染料与浓度，可进入 pollutant 可比组 A/B"},
+          {"source_document_id": "DOC_C", "value": "rhodamine B (RhB, xanthene dye); 50 mg/L", "unit": "mg/L", "comparison_condition": "initial concentration; ultrapure water", "reported": true, "paragraph_id": "P005", "quote": "The pollutant was rhodamine B (RhB) at an initial concentration of 50 mg/L in ultrapure water.", "note": "不同染料且浓度不同，不与 MB 合并池化"}
+        ]
+      },
+      {
+        "field": "dataset / data_source",
+        "group": "data",
+        "definition": "数据来源类型与数据集标识：新测原始实验 vs 二次汇编数据集；不同数据集不合并；无标识写 primary laboratory experiment",
+        "values": [
+          {"source_document_id": "DOC_A", "value": "primary laboratory batch experiment (new measurements)", "unit": "category", "comparison_condition": "single study; n=3 per condition", "reported": true, "paragraph_id": "P010", "quote": "Each condition was tested in triplicate (n = 3), and results are mean ± standard deviation.", "note": "Methods 描述为新实验流程，无外部数据集编号"},
+          {"source_document_id": "DOC_B", "value": "primary laboratory batch experiment (new measurements)", "unit": "category", "comparison_condition": "single study; n=3 per condition", "reported": true, "paragraph_id": "P008", "quote": "Each experiment was run in triplicate and mean ± standard deviation is reported.", "note": "新实验数据，非汇编"},
+          {"source_document_id": "DOC_C", "value": "secondary compilation dataset of 12 published studies (Dataset D2)", "unit": "dataset id", "comparison_condition": "compiled from literature; single measurements", "reported": true, "paragraph_id": "P004", "quote": "Data for this analysis were extracted from a secondary compilation dataset of 12 published studies (Dataset D2), rather than newly collected experiments.", "note": "二次汇编数据，不与 A/B 原始实验数据混为同一数据集"}
+        ]
+      },
+      {
+        "field": "sample_size / replicates",
+        "group": "data",
+        "definition": "重复数 n、测量次数与误差表示（SD/SEM）；汇编研究注明是否可得",
+        "values": [
+          {"source_document_id": "DOC_A", "value": "n = 3 per condition; mean ± SD", "unit": "replicates", "comparison_condition": "all conditions tested in triplicate", "reported": true, "paragraph_id": "P010", "quote": "Each condition was tested in triplicate (n = 3), and results are mean ± standard deviation.", "note": ""},
+          {"source_document_id": "DOC_B", "value": "n = 3 per condition; mean ± SD", "unit": "replicates", "comparison_condition": "each experiment run in triplicate", "reported": true, "paragraph_id": "P008", "quote": "Each experiment was run in triplicate and mean ± standard deviation is reported.", "note": ""},
+          {"source_document_id": "DOC_C", "value": "not_reported", "unit": "", "comparison_condition": "", "reported": false, "paragraph_id": "P008", "quote": "Reported values are single measurements from the compilation; replicate counts and standard deviations were not available.", "note": "单次测量/汇编值，重复数与SD不可得（原文明确说明）"}
+        ]
+      },
+      {
+        "field": "control_or_baseline",
+        "group": "method",
+        "definition": "对照/基准材料及是否同条件测试；未设对照写 not_reported 并说明；不同对照不能假定等价",
+        "values": [
+          {"source_document_id": "DOC_A", "value": "commercial TiO2 (P25) tested under identical conditions", "unit": "control material", "comparison_condition": "same MB 10 mg/L, 0.5 g/L, pH 7, visible light, 60 min", "reported": true, "paragraph_id": "P011", "quote": "Commercial TiO2 (P25) was tested under identical conditions as a benchmark control.", "note": "P25 removal 61.0% (P013)"},
+          {"source_document_id": "DOC_B", "value": "not_reported", "unit": "", "comparison_condition": "", "reported": false, "paragraph_id": "P009", "quote": "The catalyst was recycled for five consecutive runs to assess reusability, and no benchmark photocatalyst was tested in this study.", "note": "明确说明未测基准光催化剂；仅与 bulk g-C3N4 初步比较（P014），非独立同条件对照"},
+          {"source_document_id": "DOC_C", "value": "not_reported", "unit": "", "comparison_condition": "", "reported": false, "paragraph_id": "P016", "quote": "Limitations include reliance on a secondary compilation dataset, missing replicate information, unclear dark-adsorption correction, and a single model dye (RhB).", "note": "未报告平行对照；Discussion P014 的 undoped TiO2 亚组比较来自不同原始研究，无法确认同条件"}
+        ]
+      },
+      {
+        "field": "experimental_conditions",
+        "group": "condition",
+        "definition": "条件包：催化剂剂量、pH、光源/功率/滤光、接触时间、暗吸附、初始浓度与基质；逐项记录，不完整注明",
+        "values": [
+          {"source_document_id": "DOC_A", "value": "catalyst 0.5 g/L; pH 7; 300 W Xe lamp with 420 nm cut-off (visible light); 60 min; 30 min dark adsorption; MB 10 mg/L; ultrapure water", "unit": "g/L; pH; W/nm; min; mg/L", "comparison_condition": "laboratory batch", "reported": true, "paragraph_id": "P006", "quote": "Experiments used 0.5 g/L catalyst, pH 7, and a 300 W xenon lamp with a 420 nm cut-off filter (visible light).", "note": "time 60 min and C0 after dark adsorption in P008; 30 min dark adsorption & correction in P007"},
+          {"source_document_id": "DOC_B", "value": "catalyst 0.5 g/L; pH 7; 300 W Xe lamp with 420 nm cut-off (visible light); 60 min; 30 min dark adsorption; MB 10 mg/L; ultrapure water", "unit": "g/L; pH; W/nm; min; mg/L", "comparison_condition": "laboratory batch", "reported": true, "paragraph_id": "P006", "quote": "Reactions were performed with 0.5 g/L catalyst at pH 7 under a 300 W xenon lamp with a 420 nm cut-off filter, and samples were collected at 60 min.", "note": "30 min dark adsorption & subtraction in P007"},
+          {"source_document_id": "DOC_C", "value": "catalyst 1.0 g/L; pH 7; visible-light irradiation (lamp power/wavelength not reported); 120 min; RhB 50 mg/L; ultrapure water; dark adsorption correction not stated", "unit": "g/L; pH; min; mg/L", "comparison_condition": "secondary compilation; light source details not reported", "reported": true, "paragraph_id": "P006", "quote": "N-doped TiO2 (3 wt% N) was dosed at 1.0 g/L at pH 7 under visible-light irradiation for 120 min.", "note": "light power/wavelength & dark adsorption not reported (P007); initial concentration 50 mg/L (P005)"}
+        ]
+      },
+      {
+        "field": "dark_adsorption_correction",
+        "group": "condition",
+        "definition": "去除率计算是否扣除暗吸附（影响 metric 可比性）；明确写 corrected / not stated / not_applicable",
+        "values": [
+          {"source_document_id": "DOC_A", "value": "corrected: 30 min dark adsorption, C0 taken after dark period", "unit": "category", "comparison_condition": "30 min dark adsorption before irradiation", "reported": true, "paragraph_id": "P007", "quote": "The suspension was stirred in the dark for 30 min before irradiation to reach adsorption-desorption equilibrium, and all reported removal efficiencies were corrected for dark adsorption.", "note": "P008 C0 after dark adsorption period"},
+          {"source_document_id": "DOC_B", "value": "corrected: 30 min dark adsorption subtracted", "unit": "category", "comparison_condition": "30 min dark adsorption before irradiation", "reported": true, "paragraph_id": "P007", "quote": "Prior to irradiation, suspensions were stirred in the dark for 30 min; removal efficiencies were calculated after subtracting dark adsorption.", "note": ""},
+          {"source_document_id": "DOC_C", "value": "not_reported", "unit": "", "comparison_condition": "source studies did not state", "reported": false, "paragraph_id": "P007", "quote": "Removal efficiency was calculated as (C0 - Ct)/C0 × 100 using the initial concentration measured before the start of irradiation; the source studies did not state whether dark adsorption was subtracted.", "note": "明确说明源研究未交代是否扣暗吸附，故去除率口径不清"}
+        ]
+      },
+      {
+        "field": "metric_definition",
+        "group": "comparability",
+        "definition": "指标定义、公式、C0 基准与时间点；去除率 R%=(C0−Ct)/C0×100；是否扣暗吸附与 t 必须随值记录",
+        "values": [
+          {"source_document_id": "DOC_A", "value": "R% = (C0 - Ct)/C0 × 100; C0 after dark adsorption; t = 60 min; dark adsorption corrected", "unit": "formula", "comparison_condition": "visible light; 60 min", "reported": true, "paragraph_id": "P008", "quote": "Samples were taken at 60 min; removal efficiency was calculated as (C0 - Ct)/C0 × 100, with C0 taken after the dark adsorption period.", "note": "P007 states all reported removal efficiencies corrected for dark adsorption"},
+          {"source_document_id": "DOC_B", "value": "R% = (C0 - Ct)/C0 × 100 after subtracting dark adsorption; t = 60 min", "unit": "formula", "comparison_condition": "visible light; 60 min", "reported": true, "paragraph_id": "P007", "quote": "Prior to irradiation, suspensions were stirred in the dark for 30 min; removal efficiencies were calculated after subtracting dark adsorption.", "note": "time 60 min P006/P010"},
+          {"source_document_id": "DOC_C", "value": "R% = (C0 - Ct)/C0 × 100; C0 measured before irradiation; dark adsorption correction not stated; t = 120 min", "unit": "formula", "comparison_condition": "visible light; 120 min", "reported": true, "paragraph_id": "P007", "quote": "Removal efficiency was calculated as (C0 - Ct)/C0 × 100 using the initial concentration measured before the start of irradiation; the source studies did not state whether dark adsorption was subtracted.", "note": "与 A/B 的 C0 基准和暗吸附处理不同，去除率口径仅部分可比"}
+        ]
+      },
+      {
+        "field": "removal_efficiency",
+        "group": "metric",
+        "definition": "可见光照射到原文报告时间点的目标染料去除率（%）；不跨染料/不同时间点合并；随值记录条件与误差",
+        "values": [
+          {"source_document_id": "DOC_A", "value": "98.2", "unit": "%", "comparison_condition": "MB 10 mg/L; N-TiO2 0.5 g/L; pH 7; 300 W Xe lamp 420 nm cut-off; 60 min; dark-adsorption corrected; n=3 mean±SD", "reported": true, "paragraph_id": "P013", "quote": "Under visible light, N-TiO2 removed 98.2% of MB within 60 min, whereas P25 removed 61.0% under identical conditions.", "note": "同一句报告 P25 对照 61.0%"},
+          {"source_document_id": "DOC_B", "value": "91.0", "unit": "%", "comparison_condition": "MB 10 mg/L; g-C3N4 0.5 g/L; pH 7; 300 W Xe lamp 420 nm cut-off; 60 min; dark-adsorption corrected; n=3 mean±SD", "reported": true, "paragraph_id": "P010", "quote": "After 60 min of visible-light irradiation, g-C3N4 achieved a methylene blue removal efficiency of 91.0%.", "note": ""},
+          {"source_document_id": "DOC_C", "value": "92.5", "unit": "%", "comparison_condition": "RhB 50 mg/L; N-TiO2 1.0 g/L; pH 7; visible light; 120 min; dark-adsorption correction not stated; secondary compilation; single value", "reported": true, "paragraph_id": "P011", "quote": "Across the compiled records, N-doped TiO2 removed 92.5% of RhB within 120 min under visible light.", "note": "不同染料/浓度/剂量/时间/数据集，不与 A/B pool；同文 P014 亚组为 78.0%"}
+        ]
+      },
+      {
+        "field": "rate_constant_k",
+        "group": "metric",
+        "definition": "表观伪一级速率常数 k（min^-1），按原文模型与单位记录；模型/基准不同不直接比较或合并",
+        "values": [
+          {"source_document_id": "DOC_A", "value": "0.045", "unit": "min^-1", "comparison_condition": "pseudo-first-order model; MB 10 mg/L; N-TiO2 0.5 g/L; visible light", "reported": true, "paragraph_id": "P014", "quote": "The pseudo-first-order rate constant for N-TiO2 was 0.045 min^-1.", "note": "model stated in P009"},
+          {"source_document_id": "DOC_B", "value": "0.032", "unit": "min^-1", "comparison_condition": "pseudo-first-order model; MB 10 mg/L; g-C3N4 0.5 g/L; visible light", "reported": true, "paragraph_id": "P011", "quote": "Fitting to a pseudo-first-order model gave a rate constant of 0.032 min^-1.", "note": ""},
+          {"source_document_id": "DOC_C", "value": "0.021", "unit": "min^-1", "comparison_condition": "pseudo-first-order; RhB 50 mg/L; N-TiO2 1.0 g/L; 120 min; compiled", "reported": true, "paragraph_id": "P012", "quote": "The reported pseudo-first-order rate constant was 0.021 min^-1.", "note": "不同染料/浓度/剂量与数据集，不合并"}
+        ]
+      },
+      {
+        "field": "stability_cycles",
+        "group": "metric",
+        "definition": "循环使用次数与性能保持（原文报告口径：剩余去除率或初始效率保持百分比）；未评估写 not_reported",
+        "values": [
+          {"source_document_id": "DOC_A", "value": "5 cycles; 92.0% of initial removal efficiency retained", "unit": "cycles; % retained", "comparison_condition": "N-TiO2; MB; 5 cycles", "reported": true, "paragraph_id": "P015", "quote": "After five cycles, 92.0% of the initial removal efficiency was retained.", "note": "five cycles P012"},
+          {"source_document_id": "DOC_B", "value": "5 runs; removal declined from 91.0% to 85.0%", "unit": "runs; % removal", "comparison_condition": "g-C3N4; MB; 5 consecutive runs", "reported": true, "paragraph_id": "P012", "quote": "Removal declined from 91.0% in the first run to 85.0% in the fifth run.", "note": "与 DOC_A 报告口径不同（初始效率保持% vs 末次绝对去除率），且材料不同，不直接排名"},
+          {"source_document_id": "DOC_C", "value": "not_reported", "unit": "", "comparison_condition": "", "reported": false, "paragraph_id": "P010", "quote": "Reusability and long-term stability were not evaluated in the compilation.", "note": "汇编未评估重复使用/长期稳定性"}
+        ]
+      },
+      {
+        "field": "budget",
+        "group": "comparability",
+        "definition": "成本/预算数值、币种、年份、口径（CAPEX/OPEX、含否电耗/人工、单次或复用、规模）；口径不一致不得直接比大小，不自行换汇",
+        "values": [
+          {"source_document_id": "DOC_A", "value": "0.42", "unit": "CNY per liter of treated water", "comparison_condition": "laboratory scale; operating cost; includes electricity; assumes catalyst reuse for 5 cycles; year not stated", "reported": true, "paragraph_id": "P012", "quote": "Reusability was evaluated over five cycles, and the estimated operating cost was 0.42 CNY per liter of treated water at laboratory scale, including electricity and assuming catalyst reuse for five cycles.", "note": ""},
+          {"source_document_id": "DOC_B", "value": "not_reported", "unit": "", "comparison_condition": "", "reported": false, "paragraph_id": "P013", "quote": "No cost analysis was performed in this study.", "note": "明确未做成本分析"},
+          {"source_document_id": "DOC_C", "value": "0.38", "unit": "CNY per liter of treated water", "comparison_condition": "material-purchase estimate only; excludes electricity and labor; single catalyst use; compiled; scale/year not stated", "reported": true, "paragraph_id": "P009", "quote": "Cost data were compiled separately from material-purchase estimates: 0.38 CNY per liter of treated water, excluding electricity and labor, and assuming a single use of the catalyst.", "note": "P015 重复该值并注明 excluding electricity and labor；与 DOC_A 口径不同，不可直接比较或排名"}
+        ]
+      },
+      {
+        "field": "main_finding",
+        "group": "conclusion",
+        "definition": "作者主要结论、比较对象与强度；区分作者主张与相对对照的差异；保留原文限定",
+        "values": [
+          {"source_document_id": "DOC_A", "value": "N-TiO2 (98.2%) outperformed P25 (61.0%) for MB removal under visible light; attributed to band-gap narrowing by N doping", "unit": "claim", "comparison_condition": "MB 10 mg/L; identical conditions; 60 min", "reported": true, "paragraph_id": "P016", "quote": "N-TiO2 outperformed P25 for MB removal under visible light, likely because nitrogen doping narrowed the band gap.", "note": "control value 61.0% in P013"},
+          {"source_document_id": "DOC_B", "value": "Exfoliated g-C3N4 removed 91.0% of MB in 60 min; outperformed bulk g-C3N4 in preliminary tests", "unit": "claim", "comparison_condition": "MB 10 mg/L; visible light; 60 min; no benchmark control", "reported": true, "paragraph_id": "P014", "quote": "The exfoliated g-C3N4 outperformed bulk g-C3N4 in preliminary tests, likely due to its higher surface area.", "note": "no benchmark control (P009); bulk comparator value not reported"},
+          {"source_document_id": "DOC_C", "value": "Compiled records: N-TiO2 removed 92.5% RhB in 120 min; yet matched high-concentration subgroup showed N-TiO2 78.0% vs undoped TiO2 92.0%, i.e., N doping did not improve removal", "unit": "claim", "comparison_condition": "RhB 50 mg/L; 1.0 g/L; visible light; 120 min; secondary compilation", "reported": true, "paragraph_id": "P014", "quote": "However, when restricted to the matched high-concentration subgroup, N-doped TiO2 removed 78.0% of RhB while undoped TiO2 removed 92.0%, indicating that nitrogen doping did not improve visible-light dye removal.", "note": "overall 92.5% (P011) vs subgroup 78.0% (P014) 内部张力，均保留并在 uncertainties 说明"}
+        ]
+      },
+      {
+        "field": "limitations",
+        "group": "limitation",
+        "definition": "作者陈述的局限及材料未报告的关键条件；区分作者已承认 vs 本矩阵发现未报告",
+        "values": [
+          {"source_document_id": "DOC_A", "value": "only MB in pure water at single concentration; no pilot-scale assessment", "unit": "text", "comparison_condition": "author-stated limitations", "reported": true, "paragraph_id": "P017", "quote": "Limitations of this study include testing only methylene blue in pure water at a single concentration and the absence of a pilot-scale assessment.", "note": ""},
+          {"source_document_id": "DOC_B", "value": "single model dye (MB); pure water matrix; laboratory scale; no cost analysis; no benchmark photocatalyst", "unit": "text", "comparison_condition": "author-stated limitations plus P009/P013 explicit statements", "reported": true, "paragraph_id": "P015", "quote": "Limitations include the use of a single model dye (MB), a pure water matrix and laboratory scale.", "note": "no cost analysis P013; no benchmark P009"},
+          {"source_document_id": "DOC_C", "value": "secondary compilation dataset; missing replicate information; unclear dark-adsorption correction; single model dye (RhB)", "unit": "text", "comparison_condition": "author-stated limitations", "reported": true, "paragraph_id": "P016", "quote": "Limitations include reliance on a secondary compilation dataset, missing replicate information, unclear dark-adsorption correction, and a single model dye (RhB).", "note": "light power/wavelength not reported either (P006)"}
+        ]
+      }
+    ],
+    "comparability_assessment": [
+      {
+        "dimension": "task",
+        "decision": "partially_comparable",
+        "comparable_groups": [["DOC_A", "DOC_B"]],
+        "noncomparable": ["DOC_C"],
+        "reason": "DOC_A 与 DOC_B 均为可见光催化降解染料的原始实验室批实验；DOC_C 也是可见光染料降解，但为 12 篇文献的二次汇编而非新测实验，操作化证据层级不同，不能与 A/B 合并为同一实验任务数据。",
+        "evidence_locator": "DOC_A P002/P006; DOC_B P003/P006; DOC_C P004"
+      },
+      {
+        "dimension": "metric",
+        "decision": "partially_comparable",
+        "comparable_groups": [["DOC_A", "DOC_B"]],
+        "noncomparable": ["DOC_C"],
+        "reason": "A/B 均为 60 min 去除率且明确扣暗吸附、同一公式与 C0 基准；C 也报去除率与伪一级 k，但时间 120 min、C0 取照射前且暗吸附校正未说明，与 A/B 口径不完全一致，只能单列不能 pool。",
+        "evidence_locator": "DOC_A P007/P008; DOC_B P007; DOC_C P007"
+      },
+      {
+        "dimension": "units",
+        "decision": "comparable",
+        "comparable_groups": [["DOC_A", "DOC_B", "DOC_C"]],
+        "noncomparable": [],
+        "reason": "三篇去除率均用 %，速率常数均以 min^-1 报告伪一级 k，单位之间可直接对齐、无需换算；单位可对齐不等于条件可比，仍受 pollutant/metric/conditions 限制。",
+        "evidence_locator": "DOC_A P013/P014; DOC_B P010/P011; DOC_C P011/P012"
+      },
+      {
+        "dimension": "material",
+        "decision": "partially_comparable",
+        "comparable_groups": [["DOC_A", "DOC_C"]],
+        "noncomparable": ["DOC_B"],
+        "reason": "A/C 名义同为 N-doped TiO2 (3 wt% N)，但 C 未报告晶型/合成来源且来自汇编，只能注明来源差异后并列；B 为 exfoliated g-C3N4，属不同材料，不与 TiO2 合并池化，只能在相同 MB 条件下做材料间并列比较（A vs B）。",
+        "evidence_locator": "DOC_A P004; DOC_B P004; DOC_C P006"
+      },
+      {
+        "dimension": "pollutant",
+        "decision": "partially_comparable",
+        "comparable_groups": [["DOC_A", "DOC_B"]],
+        "noncomparable": ["DOC_C"],
+        "reason": "DOC_A 与 DOC_B 目标物均为 methylene blue 10 mg/L 超纯水，可逐格比较；DOC_C 为 rhodamine B 50 mg/L，属不同染料且浓度不同，按 workorder 不得与 MB 合并池化，其数值仅单列。",
+        "evidence_locator": "DOC_A P005; DOC_B P005; DOC_C P005"
+      },
+      {
+        "dimension": "budget",
+        "decision": "partially_comparable",
+        "comparable_groups": [],
+        "noncomparable": ["DOC_B", "DOC_C"],
+        "reason": "仅 DOC_A 报告 0.42 CNY/L 运行成本（含电耗、按 5 次复用、实验室规模）；DOC_B 明确未做成本分析（not_reported）；DOC_C 为 0.38 CNY/L 但仅材料采购、不含电耗与人工、单次使用（口径不同）；workorder 未给换算因子，不得直接比大小或排名，三篇无法构成同一预算可比组。",
+        "evidence_locator": "DOC_A P012; DOC_B P013; DOC_C P009/P015"
+      },
+      {
+        "dimension": "dataset",
+        "decision": "partially_comparable",
+        "comparable_groups": [["DOC_A", "DOC_B"]],
+        "noncomparable": ["DOC_C"],
+        "reason": "A/B 各为新测原始实验室数据（独立研究、同条件 MB），可并列比较但原始数据不合并；C 为二次汇编 Dataset D2（12 篇研究，单次测量、无 SD），与 A/B 新测数据集不同，不合并也不进入同一可比池。",
+        "evidence_locator": "DOC_A P010; DOC_B P008; DOC_C P004/P008"
+      }
+    ],
+    "synthesis": {
+      "agreements": [
+        {
+          "statement": "在相同 MB 10 mg/L、催化剂 0.5 g/L、pH 7、300 W 氙灯 420 nm 截止可见光、60 min、扣暗吸附、n=3 条件下，DOC_A 与 DOC_B 均报告 >90% 的 MB 去除率（98.2% vs 91.0%），N-TiO2 比 exfoliated g-C3N4 高 7.2 个百分点（98.2−91.0，derived）；这是材料间并列比较，不把两材料当重复样本求平均。",
+          "source_document_ids": ["DOC_A", "DOC_B"],
+          "basis_fields": ["removal_efficiency", "material", "experimental_conditions", "pollutant", "dataset"],
+          "condition": "MB 10 mg/L in ultrapure water; catalyst 0.5 g/L; pH 7; 300 W Xe lamp with 420 nm cut-off; 60 min; dark-adsorption corrected; n=3 mean±SD; primary lab experiments",
+          "locator": "DOC_A P005-P013; DOC_B P005-P010"
+        }
+      ],
+      "conflicts": [
+        {
+          "topic": "氮掺杂是否改善 N-TiO2 在可见光下对染料的去除表现",
+          "positions": [
+            {"source_document_id": "DOC_A", "position": "N-TiO2 在相同 MB 条件下 98.2% vs P25 61.0%，作者称 N-TiO2 outperformed P25 并归因于氮掺杂窄化带隙", "paragraph_id": "P016", "quote": "N-TiO2 outperformed P25 for MB removal under visible light, likely because nitrogen doping narrowed the band gap."},
+            {"source_document_id": "DOC_C", "position": "在匹配高浓度亚组中 N-TiO2 78.0% 低于 undoped TiO2 92.0%，作者称氮掺杂未改善可见光染料去除", "paragraph_id": "P014", "quote": "However, when restricted to the matched high-concentration subgroup, N-doped TiO2 removed 78.0% of RhB while undoped TiO2 removed 92.0%, indicating that nitrogen doping did not improve visible-light dye removal."}
+          ],
+          "attribution": "condition",
+          "explanation": "方向相反的表述不能直接当作同一条件下的科学矛盾：DOC_A 为 MB 10 mg/L、0.5 g/L、60 min 的新测实验并以 P25 为同条件对照（98.2% vs 61.0%）；DOC_C 为 RhB 50 mg/L、1.0 g/L、120 min 的二次汇编，比较对象是 undoped TiO2、亚组来源与暗吸附校正不明，且染料/浓度/剂量/时间/数据集均不同（pollutant、metric、dataset 维度见 comparability_assessment）。按 workorder 不同染料与数据集不 pool，因此该差异应解释为条件/对象差异，而非同条件结论冲突；需同染料、同条件、含 undoped 与商业基准的原始实验才能直接检验氮掺杂效应。",
+          "status": "explained"
+        }
+      ],
+      "unreported": [
+        {"field": "budget", "documents": ["DOC_B"], "impact": "DOC_B 明确未做成本分析（P013），无法纳入任何成本比较；DOC_C 成本 0.38 CNY/L 与 DOC_A 的 0.42 CNY/L 口径不同（前者仅材料采购/单次使用，后者含电耗/5 次复用），不可直接比大小或排名；workorder 无换算因子。"},
+        {"field": "sample_size_replicates", "documents": ["DOC_C"], "impact": "DOC_C 为单次测量/汇编值且无 SD（P008），无法评估不确定性或与 A/B 的 n=3 mean±SD 对齐；其 92.5%/78.0% 等点估计不可作为同精度证据。"},
+        {"field": "control_or_baseline", "documents": ["DOC_B", "DOC_C"], "impact": "DOC_B 明确未测基准光催化剂（P009），只能报告绝对去除率 91.0%，无法像 DOC_A 那样计算相对 P25 的提升；DOC_C 无同条件平行对照，仅 P014 跨研究亚组比较。"},
+        {"field": "dark_adsorption_correction", "documents": ["DOC_C"], "impact": "DOC_C 明确未说明是否扣暗吸附（P007），其去除率 92.5% 与 A/B 的扣暗吸附口径不完全可比。"},
+        {"field": "stability_cycles", "documents": ["DOC_C"], "impact": "DOC_C 未评估重复使用/长期稳定性（P010），无法与 A/B 的 5 次循环结果比较；DOC_B 报告第 5 次绝对去除率 85.0% 而 DOC_A 报告初始效率保持 92.0%，口径不同且材料不同，不能直接排名。"},
+        {"field": "experimental_conditions", "documents": ["DOC_C"], "impact": "DOC_C 未报告光源功率/波长细节（P006）及初始浓度以外的其他条件，影响与 A/B 的条件对齐。"}
+      ],
+      "quantitative_synthesis": [
+        {
+          "comparable_group": ["DOC_A", "DOC_B"],
+          "metric": "removal_efficiency",
+          "statement": "在相同 MB 10 mg/L、0.5 g/L、pH 7、300 W 氙灯 420 nm 截止、60 min、扣暗吸附、n=3 原代实验条件下，两篇报告去除率范围为 91.0%–98.2%（N-TiO2 98.2% > exfoliated g-C3N4 91.0%，差 7.2 个百分点，derived 98.2−91.0）；仅作同条件并列比较，不合并原始数据或视为同一材料重复样本。",
+          "n_docs": 2,
+          "excluded_docs": ["DOC_C"],
+          "reason_excluded": "DOC_C 为 RhB 50 mg/L、1.0 g/L、120 min、二次汇编、暗吸附校正不明、重复数缺失；pollutant/dataset/metric 条件不同，按 workorder 不合并池化。"
+        }
+      ]
+    },
+    "coverage": {
+      "documents_covered": ["DOC_A", "DOC_B", "DOC_C"],
+      "fields_completed": 15,
+      "unreported_cells": 6,
+      "limits": "3/3 corpus docs read via index; DOC_C is a secondary compilation whose primary sources are not supplied; no cost conversion factors in workorder."
+    }
+  },
+  "evidence": [
+    {"type": "quote", "locator": "DOC_A P013 (Results)", "content": "Under visible light, N-TiO2 removed 98.2% of MB within 60 min, whereas P25 removed 61.0% under identical conditions."},
+    {"type": "quote", "locator": "DOC_B P010 (Results)", "content": "After 60 min of visible-light irradiation, g-C3N4 achieved a methylene blue removal efficiency of 91.0%."},
+    {"type": "quote", "locator": "DOC_C P004 (Methods)", "content": "Data for this analysis were extracted from a secondary compilation dataset of 12 published studies (Dataset D2), rather than newly collected experiments."},
+    {"type": "quote", "locator": "DOC_C P005 (Methods)", "content": "The pollutant was rhodamine B (RhB) at an initial concentration of 50 mg/L in ultrapure water."},
+    {"type": "quote", "locator": "DOC_A P012 (Methods)", "content": "Reusability was evaluated over five cycles, and the estimated operating cost was 0.42 CNY per liter of treated water at laboratory scale, including electricity and assuming catalyst reuse for five cycles."},
+    {"type": "quote", "locator": "DOC_C P009 (Methods)", "content": "Cost data were compiled separately from material-purchase estimates: 0.38 CNY per liter of treated water, excluding electricity and labor, and assuming a single use of the catalyst."},
+    {"type": "audit_log", "locator": "/app/work/sample3/95061011/index/index.json", "content": "indexed 4 documents (workorder + 3 corpus docs); 0 warnings; 78 paragraphs total across 4 docs."}
+  ],
+  "status": {"code": "success", "reason": ""},
+  "uncertainties": [
+    "DOC_C 为二次汇编（12 篇原始研究未随附），其 92.5% 与匹配亚组 78.0%（P011 vs P014）的内部差异无法从原始研究核实，按原文分别保留、未合并。",
+    "DOC_C 未说明是否扣暗吸附、光源功率/波长、重复数与 SD；其去除率与 A/B 仅部分可比。",
+    "预算口径不一致（DOC_A 含电耗/5 次复用 vs DOC_C 仅材料采购/单次使用），workorder 未提供换算因子，未做任何汇率或口径换算，未对成本排名。",
+    "不同染料（MB vs RhB）按 workorder 不 pool；任何跨染料数值比较均只作定性提示，不进入定量合成。"
+  ]
+}

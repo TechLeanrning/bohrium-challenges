@@ -1,0 +1,56 @@
+{
+  "skill": "citation-fact-audit",
+  "facets": {
+    "factual_verification": {
+      "label": "事实核验",
+      "checks": ["数值跨章节一致", "摘要-正文-图表一致", "样本量/百分比/单位/统计量自洽", "对象与条件前后一致", "参考文献元数据一致", "引文断言与引文结论一致"]
+    },
+    "citation_support": {
+      "label": "引用支持",
+      "levels": ["supported", "partially_supported", "unsupported", "cannot_determine"],
+      "checks": ["正文引用与参考文献双向对应", "同作者同年a/b", "引用是否支持所在句", "是否把相关写成因果", "是否用二手综述替代原始证据", "是否漏引关键来源"]
+    },
+    "method_design": {
+      "label": "方法设计",
+      "checks": ["设计能否回答问题", "对照/基线公平", "样本量与重复类型", "随机化/盲法", "混杂与选择偏倚", "结论外推边界"]
+    },
+    "statistics_reporting": {
+      "label": "统计报告",
+      "checks": ["检验与数据类型匹配", "p值/CI/效应量/n完整", "多重比较", "均值±SD/SEM定义", "亚组合计与百分比", "显著性与实际意义"]
+    },
+    "argument_chain": {
+      "label": "论证链",
+      "checks": ["前提-结论跳跃", "替代解释", "相关因果混用", "以偏概全", "循环论证", "摘要/结论是否超出结果"]
+    },
+    "academic_norm": {
+      "label": "学术规范",
+      "checks": ["引用格式一致性", "利益冲突/资助", "数据与代码可得性", "伦理审批与知情同意", "作者贡献", "重复发表/图像复用线索（需外部核查时标needs_review）"]
+    }
+  },
+  "types": {
+    "factual_error": "与原文/数据/引文直接矛盾或错报",
+    "insufficient_evidence": "现有证据支撑不起该结论，但未被直接反证",
+    "norm_violation": "不符合报告/引用规范，影响透明度或可核验性",
+    "suggestion": "非错误，可改进质量"
+  },
+  "severities": {
+    "critical": "动摇主结论或核心证据可信度",
+    "major": "实质影响主要结果/解释或可复现性",
+    "moderate": "局部事实/引用/报告缺陷，投稿前应修",
+    "minor": "不影响结论的呈现/规范小问题",
+    "suggestion": "优化建议"
+  },
+  "suggestion_actions": ["replace_sentence", "add_evidence", "soften_claim", "fix_citation", "add_limit", "correct_number", "add_definition", "delete_sentence", "restructure", "other"],
+  "vague_phrases_to_avoid": ["加强论证", "补充论证", "进一步完善", "进一步研究", "加强逻辑", "提升严谨性", "建议进一步", "有待深入", "需要更多研究", "strengthen the argument", "more evidence is needed"],
+  "causal_terms": ["导致", "引起", "造成", "决定性", "证明了", "使其", "causes", "leads to", "drives", "results in"],
+  "hedge_terms": ["相关", "关联", "可能", "提示", "与…一致", "associated with", "may", "suggests", "correlates"],
+  "false_positive_guards": [
+    "有意对照/阴性/阳性对照不是缺陷",
+    "明确标注的假设/示例/模型设定不是事实错误",
+    "转述他人观点不是作者主张",
+    "局限性段落已承认的限制不重复当新发现",
+    "四舍五入/单位换算/SD与SEM先对齐再判断",
+    "引文全文不在材料内不判不支持，标cannot_determine/needs_review",
+    "措辞偏好归suggestion不归factual_error"
+  ]
+}
