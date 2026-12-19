@@ -30,6 +30,11 @@ VAGUE = ["加强论证", "补充论证", "进一步完善", "进一步研究", "
 STATUS_CODES = ["success", "partial", "unable_to_determine", "refused", "failed"]
 CONFLICT_ATTR = ["sample", "method", "condition", "metric", "reporting", "unresolved"]
 DECISIONS = ["comparable", "partially_comparable", "not_comparable", "not_reported", "not_applicable"]
+SOURCE_TYPES = ["preprint", "published", "accepted_manuscript", "correction", "erratum",
+                "retraction", "supplement", "dataset", "other"]
+CLAIM_STATUS = ["fully_supported", "partially_supported", "unsupported", "conflicting",
+                "insufficient_evidence", "unverifiable"]
+REVIEW_ACTIONS = ["none", "rewrite", "add_evidence", "cannot_determine"]
 
 
 def load(path):
@@ -83,11 +88,105 @@ def check_quote_report(qc, issues, warns):
             warns.append("paragraph locator mismatch (%s): %s" % (e.get("path"), e.get("note", "")))
 
 
+def check_citation_extras(r, issues, warns):
+    """Citation/fact audit requires a source-version register and a claim-by-claim ledger."""
+    sources = r.get("sources")
+    if not isinstance(sources, list) or not sources:
+        issues.append("result.sources must be a non-empty list (one entry per manuscript/cited source/version)")
+    else:
+        seen_src = set()
+        for i, s in enumerate(sources):
+            if not isinstance(s, dict):
+                issues.append("sources[%d] is not an object" % i)
+                continue
+            did = s.get("document_id")
+            if not non_empty(did):
+                issues.append("sources[%d] missing document_id" % i)
+            elif did in seen_src:
+                issues.append("duplicate source document_id: %s" % did)
+            seen_src.add(did)
+            if s.get("version_type") not in SOURCE_TYPES:
+                issues.append("sources[%d] version_type invalid: %r" % (i, s.get("version_type")))
+            if not non_empty(s.get("study_id", "")) and not non_empty(s.get("source_role", "")):
+                warns.append("sources[%d] has neither study_id nor source_role" % i)
+
+    claims = r.get("claim_checks")
+    if not isinstance(claims, list) or not claims:
+        issues.append("result.claim_checks must be a non-empty list of claim-by-claim verification entries")
+        claims = []
+    seen_c = set()
+    for i, c in enumerate(claims):
+        tag = c.get("claim_id") if isinstance(c, dict) and non_empty(c.get("claim_id")) else "claim_checks[%d]" % i
+        if not isinstance(c, dict):
+            issues.append("claim_checks[%d] is not an object" % i)
+            continue
+        for k in ("claim_id", "claim_text", "manuscript_location", "cited_source_ids",
+                  "support_status", "explanation", "evidence_quotes", "version_checked",
+                  "recommendation_status"):
+            if k not in c:
+                issues.append("%s missing field: %s" % (tag, k))
+        cid = c.get("claim_id")
+        if not non_empty(cid):
+            issues.append("claim_checks[%d] missing claim_id" % i)
+        elif cid in seen_c:
+            issues.append("duplicate claim_id: %s" % cid)
+        seen_c.add(cid)
+        if not non_empty(c.get("claim_text", ""), 10):
+            issues.append("%s claim_text missing/too short" % tag)
+        ml = c.get("manuscript_location")
+        if not isinstance(ml, dict) or not non_empty(ml.get("quote", ""), 6):
+            issues.append("%s manuscript_location must be an object with an exact quote (>=6 chars)" % tag)
+        csrc = c.get("cited_source_ids")
+        if not isinstance(csrc, list) or not csrc or not all(non_empty(x) for x in csrc):
+            issues.append("%s cited_source_ids must be a non-empty list of source document ids" % tag)
+        st = c.get("support_status")
+        if st not in CLAIM_STATUS:
+            issues.append("%s support_status invalid: %r" % (tag, st))
+        if not non_empty(c.get("explanation", ""), 15):
+            issues.append("%s explanation missing/too short" % tag)
+        if not non_empty(c.get("version_checked", ""), 3):
+            issues.append("%s version_checked missing (name the version(s)/document ids compared)" % tag)
+        eq = c.get("evidence_quotes")
+        if not isinstance(eq, list):
+            issues.append("%s evidence_quotes must be a list" % tag)
+            eq = []
+        if st in ("fully_supported", "partially_supported", "unsupported", "conflicting") and not eq:
+            issues.append("%s support_status=%s requires at least one evidence_quote from the cited source" % (tag, st))
+        for j, e in enumerate(eq):
+            if isinstance(e, str):
+                if len(e.strip()) < 6:
+                    issues.append("%s evidence_quotes[%d] too short" % (tag, j))
+                warns.append("%s evidence_quotes[%d] is a bare string; use {document_id, quote, note}" % (tag, j))
+            elif not isinstance(e, dict):
+                issues.append("%s evidence_quotes[%d] must be an object or string" % (tag, j))
+            else:
+                if not non_empty(e.get("quote", ""), 6):
+                    issues.append("%s evidence_quotes[%d] missing exact quote" % (tag, j))
+                if not non_empty(e.get("document_id", "")):
+                    warns.append("%s evidence_quotes[%d] missing document_id (version-specific locating)" % (tag, j))
+        act = c.get("recommendation_status")
+        if act not in REVIEW_ACTIONS:
+            issues.append("%s recommendation_status invalid: %r" % (tag, act))
+        elif st == "fully_supported" and act != "none":
+            warns.append("%s fully_supported claim has recommendation_status=%s (use none unless version caveat applies)" % (tag, act))
+        elif st in ("partially_supported", "unsupported", "conflicting") and act == "none":
+            warns.append("%s %s claim has recommendation_status=none; should rewrite or add_evidence" % (tag, st))
+        elif st in ("insufficient_evidence", "unverifiable") and act not in ("cannot_determine", "add_evidence"):
+            warns.append("%s %s claim should use cannot_determine (or add_evidence)" % (tag, st))
+        if st in ("partially_supported", "unsupported", "conflicting") and not non_empty(c.get("finding_id", "")):
+            warns.append("%s %s claim is not linked to a finding_id" % (tag, st))
+
+    if isinstance(r.get("overall"), dict) and not non_empty(r["overall"].get("source_reliability_summary", ""), 10):
+        warns.append("overall.source_reliability_summary missing: describe version/retraction/provenance reliability")
+
+
 def check_audit(res, mode, issues, warns):
     r = res.get("result")
     if not isinstance(r, dict):
         issues.append("result must be an object")
         return
+    if mode == "audit_citation":
+        check_citation_extras(r, issues, warns)
     findings = r.get("findings")
     if not isinstance(findings, list):
         issues.append("result.findings must be a list")

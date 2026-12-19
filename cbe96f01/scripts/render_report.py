@@ -38,6 +38,60 @@ def render_audit(res, mode):
             else:
                 lines.append("  - %s" % c)
     lines.append("")
+    if ov.get("source_reliability_summary"):
+        lines.append("- **来源可靠性/版本说明**：" + str(ov["source_reliability_summary"]))
+        lines.append("")
+    sources = r.get("sources") or []
+    if sources:
+        lines.append("## 来源与版本登记（%d 项）" % len(sources))
+        lines.append("")
+        lines.append("| document_id | 角色 | study_id | 版本类型 | 版本标识 | 被稿件引用 | 备注 |")
+        lines.append("|---|---|---|---|---|---|---|")
+        for s in sources:
+            if not isinstance(s, dict):
+                continue
+            lines.append("| %s | %s | %s | %s | %s | %s | %s |" % (
+                cell(s.get("document_id")), cell(s.get("source_role")), cell(s.get("study_id")),
+                cell(s.get("version_type")), cell(s.get("version_identifier")),
+                cell(s.get("is_cited_by_manuscript")), cell(s.get("notes"))))
+        lines.append("")
+    claims = r.get("claim_checks") or []
+    if claims:
+        lines.append("## 主张—来源核验台账（%d 条）" % len(claims))
+        lines.append("")
+        lines.append("| claim_id | 主张（稿件位置） | 被引来源 | 支持判定 | 版本比对 | 建议 |")
+        lines.append("|---|---|---|---|---|---|")
+        for c in claims:
+            if not isinstance(c, dict):
+                continue
+            ml = c.get("manuscript_location") or {}
+            loc_s = "%s %s" % (ml.get("section") or "", ml.get("paragraph_id") or "")
+            lines.append("| %s | %s（%s） | %s | %s | %s | %s |" % (
+                cell(c.get("claim_id")), cell((c.get("claim_text") or "")[:60]), cell(loc_s.strip()),
+                cell(", ".join(c.get("cited_source_ids") or [])), cell(c.get("support_status")),
+                cell((c.get("version_checked") or "")[:50]), cell(c.get("recommendation_status"))))
+        lines.append("")
+        for c in claims:
+            if not isinstance(c, dict):
+                continue
+            st = c.get("support_status")
+            if st == "fully_supported":
+                continue
+            ml = c.get("manuscript_location") or {}
+            lines.append("### %s [%s]" % (c.get("claim_id"), st))
+            lines.append("- **稿件原文**（%s %s）：> %s" % (
+                ml.get("document_id") or "-", ml.get("paragraph_id") or "-", ml.get("quote") or ""))
+            lines.append("- **解释**：%s" % (c.get("explanation") or ""))
+            for e in c.get("evidence_quotes") or []:
+                if isinstance(e, dict):
+                    lines.append("  - 来源证据 [%s %s]：> %s（%s）" % (
+                        e.get("document_id") or "-", e.get("paragraph_id") or e.get("page") or "-",
+                        e.get("quote") or "", e.get("note") or ""))
+                elif isinstance(e, str):
+                    lines.append("  - 来源证据：> %s" % e)
+            if c.get("finding_id"):
+                lines.append("- **关联问题**：%s" % c.get("finding_id"))
+            lines.append("")
     cov = r.get("coverage", {}) or {}
     if cov:
         lines.append("## 覆盖范围")

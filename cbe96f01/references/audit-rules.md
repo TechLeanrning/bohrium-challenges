@@ -73,3 +73,11 @@
 - 不要把所有问题都标 `critical`/`major`；典型一篇 8–15 页论文有 1–2 条 critical/major、3–6 条 moderate/minor、1–3 条 suggestion 较合理。按实际证据与影响定级，宁可少报也不滥报。
 - 每条 finding 的 `confidence`：直接矛盾/有原文证据 high；需解释推断 medium；依赖缺失信息 low（通常配 `needs_review`）。
 - `status=confirmed` 只用于有明确原文证据的；`needs_review` 用于需外部原文/领域专家确认的。
+## 9. 版本意识与主张核验台账（本题强制补充）
+
+- 引用支持判定不仅看“引文是否支持句子”，还要看**句子引用的是哪个版本**：预印本、正式版、更正/撤稿可能数字不同、结论强弱不同。先做 `result.sources[]` 版本登记，再做 `result.claim_checks[]` 逐条台账；规则详见 `references/source-version-rules.md`。
+- 判定档位（六档，不可只用 old 四档）：`fully_supported` 完全支持、`partially_supported` 部分支持、`unsupported` 不支持、`conflicting` 冲突（稿件内部或版本间）、`insufficient_evidence` 缺证、`unverifiable` 无法判定（材料缺失）。
+- 每个带引用主张都要有：稿件逐字短引 + 来源逐字短引（`evidence_quotes[]`，带 `document_id` 与段落/页码）+ 版本比对记录（`version_checked`）+ 处置（`recommendation_status`：none / rewrite / add_evidence / cannot_determine）。
+- 同一研究的预印本/正式版/更正当作一项研究处理（共用 `study_id`），不得当作多篇独立文献重复计数；更正/勘误数字覆盖旧版数字；撤稿不得作为正面证据。
+- 稿件正确引用预印本且标明预印本身份时，不要误报为“引用不支持”；但若正式版/更正存在差异且未说明，至少标 `conflicting` 或在 `overall.source_reliability_summary`/`suggestion` 中给出核对建议。
+- 无来源全文时不得凭空判 `unsupported`；标 `unverifiable`/`insufficient_evidence`，在 `uncertainties` 写明缺哪份材料或哪个字段。

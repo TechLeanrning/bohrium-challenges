@@ -86,6 +86,12 @@ def add_paragraphs_from_text(text, page, default_section, out):
             section = clean_heading(ln)
             continue
         buf.append(ln)
+        joined = " ".join(buf)
+        # PDF text often lacks blank lines between paragraphs; flush at sentence
+        # boundary once a block grows long, so paragraph_id stays useful for locating.
+        if len(joined) >= 650 and re.search(r"[.!?。！？][\"'”’)\]]?$", ln):
+            out.append({"page": page, "section": section, "text": joined})
+            buf = []
     if buf:
         out.append({"page": page, "section": section, "text": " ".join(buf)})
 
